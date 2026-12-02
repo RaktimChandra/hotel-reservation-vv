@@ -164,6 +164,7 @@ The generated report, deck, workbook, test-summary report, manual-test kit and d
 | DEF-004 | Load testing | Booking p95 663 ms under 25 users → 201 ms after WAL tuning |
 | DEF-005 | Fault seeding | A DOM-XSS test exercised a path that never reflected input |
 | DEF-006…010 | Documentation testing on a clean machine | Unshipped test dependency, unrunnable README line, evidence overwritten by partial runs, mutation output schema, lab-only paths |
+| DEF-011 | Fuzzing with real names ([matra](https://github.com/RaktimChandra/matra-lint)) | Names written in Indian scripts ("प्रिया शर्मा", "முருகன்") rejected: the name rule allowed only A-Z, though FR-01 says letters |
 
 Each fix has a regression test (or a packaging check) that was shown to fail on the unfixed code.
 

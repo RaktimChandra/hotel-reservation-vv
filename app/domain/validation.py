@@ -5,6 +5,7 @@ Boundary Value Analysis (BVA) and Equivalence Class Partitioning (ECP)
 cases directly from it.
 """
 import re
+import unicodedata
 from datetime import date, timedelta
 
 from .errors import ValidationError
@@ -13,7 +14,20 @@ from .rooms import EXTRA_BED_CAPACITY, get_room_type
 # ---- FR-01 Guest profile -------------------------------------------------
 NAME_MIN, NAME_MAX = 2, 50
 AGE_MIN, AGE_MAX = 18, 120
-_NAME_RE = re.compile(r"^[A-Za-z]+(?:(?:\. |[ .'-])[A-Za-z]+)*$")  # DEF-001: allow "R. Chandra"
+# A name is checked on its *shape*: every letter (any script) becomes "a" and
+# every combining mark (an Indian-script vowel sign, virama or anusvara, or an
+# accent) becomes "m". A word is a letter followed by letters and marks.
+# DEF-001: allow "R. Chandra". DEF-011: allow names in any script ("प्रिया").
+_NAME_SHAPE_RE = re.compile(r"^a[am]*(?:(?:\. |[ .'-])a[am]*)*$")
+
+
+def _name_shape(text: str) -> str:
+    out = []
+    for ch in text:
+        cat = unicodedata.category(ch)
+        out.append("a" if cat.startswith("L") else "m" if cat.startswith("M") else ch)
+    return "".join(out)
+
 _EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$")
 _PHONE_RE = re.compile(r"^[6-9]\d{9}$")  # Indian mobile: 10 digits, starts 6-9
 
@@ -38,7 +52,7 @@ def validate_name(name: str) -> str:
         raise ValidationError("NAME_TOO_SHORT", f"Name must be at least {NAME_MIN} characters")
     if len(cleaned) > NAME_MAX:
         raise ValidationError("NAME_TOO_LONG", f"Name must be at most {NAME_MAX} characters")
-    if not _NAME_RE.match(cleaned):
+    if not _NAME_SHAPE_RE.match(_name_shape(cleaned)):
         raise ValidationError("NAME_CHARS", "Name may contain letters, spaces, . ' - only")
     return cleaned
 

@@ -70,6 +70,13 @@ NAME_CHARS = rows("TC-REG-ECP", 22, [
     ("I3", "Emoji", "Ananya 🙂", "NAME_CHARS"),
     ("I4", "Only spaces", "     ", "NAME_TOO_SHORT"),
     ("I5", "HTML/script payload", "<script>alert(1)</script>", "NAME_CHARS"),
+    # DEF-011: FR-01 says "letters", and names written in Indian scripts are letters.
+    ("V5", "Devanagari (Hindi) name", "प्रिया शर्मा", OK),
+    ("V6", "Tamil name", "முருகன்", OK),
+    ("V7", "Bengali name", "সৌরভ গাঙ্গুলী", OK),
+    ("V8", "Accented Latin with apostrophe", "José D'Souza", OK),
+    ("I6", "Starts with a vowel sign, no letter before it", "ािक", "NAME_CHARS"),
+    ("I7", "Devanagari digits", "राम१२", "NAME_CHARS"),
 ])
 
 PASSWORD = rows("TC-AUTH-ECP", 1, [
