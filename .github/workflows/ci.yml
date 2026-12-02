@@ -13,7 +13,7 @@ concurrency:
 jobs:
   lint:
     name: Lint & static analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium build for ubuntu-latest (26.04)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,7 @@ jobs:
 
   test:
     name: Test suite (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium build for ubuntu-latest (26.04)
     strategy:
       fail-fast: false
       matrix:
@@ -75,7 +75,7 @@ jobs:
 
   cross-browser:
     name: Cross-browser E2E (Firefox, WebKit)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium build for ubuntu-latest (26.04)
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
