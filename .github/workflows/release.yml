@@ -16,7 +16,7 @@ jobs:
   build-deliverables:
     runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium build for ubuntu-latest (26.04)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Work out the version
         id: version
         env:
